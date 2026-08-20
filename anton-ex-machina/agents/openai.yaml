@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anton Ex Machina"
+  short_description: "Evidence-driven control for the Arkestr CLI"
+  default_prompt: "Use $anton-ex-machina to turn this product intent into a bounded Arkestr objective, inspect the explicit workspace through the installed CLI, and verify completion without crossing authorization boundaries."
