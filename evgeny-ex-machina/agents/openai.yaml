@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evgeny Ex Machina"
+  short_description: "Spec-first product and acceptance governor"
+  default_prompt: "Use $evgeny-ex-machina to turn this work into a bounded product contract with valid acceptance evidence and a clear stop condition."

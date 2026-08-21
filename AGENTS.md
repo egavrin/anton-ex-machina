@@ -1,13 +1,13 @@
-# Anton Ex Machina
+# Ex Machina Skills
 
-This file gives AI agents the repository-specific rules for developing and reviewing the Anton Ex Machina skill.
+This file provides repository-specific guidance to AI agents developing and reviewing the public skills in this repository.
 
 ## Repository Identity
 
-- **Name:** Anton Ex Machina
-- **Purpose:** Publish and maintain one Codex skill that operates an installed Arkestr CLI as an evidence-driven product owner.
+- **Name:** Ex Machina Skills, published in the `anton-ex-machina` repository.
+- **Purpose:** Maintain public Codex skills for product governance and Arkestr orchestration without publishing the private material that informed them.
 - **Primary formats:** Markdown skill instructions and YAML UI metadata.
-- **Public boundary:** This repository contains only the skill, its public documentation, and repository-level development guidance.
+- **Public boundary:** Only generalized skills, synthetic examples, installation documentation, and repository-level development guidance belong here.
 
 ## Repository Layout
 
@@ -15,36 +15,42 @@ This file gives AI agents the repository-specific rules for developing and revie
 .
 ├── AGENTS.md
 ├── README.md
-└── anton-ex-machina/
+├── anton-ex-machina/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   └── references/
+│       ├── arkestr-cli.md
+│       ├── examples.md
+│       ├── playbooks.md
+│       └── policy.md
+└── evgeny-ex-machina/
     ├── SKILL.md
-    ├── agents/
-    │   └── openai.yaml
+    ├── agents/openai.yaml
     └── references/
-        ├── arkestr-cli.md
         ├── examples.md
-        ├── playbooks.md
-        └── policy.md
+        ├── governance.md
+        └── playbooks.md
 ```
 
 - `README.md` is the public installation and role guide.
-- `anton-ex-machina/SKILL.md` is the skill entrypoint. Keep essential routing and safety constraints here.
-- `anton-ex-machina/references/arkestr-cli.md` is the concrete adapter between the skill and the installed `arkestr` CLI.
-- `anton-ex-machina/references/policy.md` contains the full operating, escalation, and stop policy.
-- `anton-ex-machina/references/playbooks.md` contains task-specific workflows.
-- `anton-ex-machina/references/examples.md` contains generic public examples only.
-- `anton-ex-machina/agents/openai.yaml` contains optional UI metadata, not agent instructions.
+- Each `SKILL.md` is a compact entrypoint containing selection language, shared invariants, and reference routing.
+- `agents/openai.yaml` contains UI metadata, not agent instructions.
+- `anton-ex-machina/references/arkestr-cli.md` is the concrete adapter to the installed `arkestr` CLI.
+- `evgeny-ex-machina/references/governance.md` owns the detailed spec, acceptance, review, cost, escalation, and stop policy.
 
-Do not add a second skill, application code, an Arkestr copy, session exports, analysis reports, packaged archives, or unrelated project files unless the repository owner explicitly expands the repository's scope.
+Do not add application code, an Arkestr copy, session exports, analysis reports, evidence-basis files, packaged archives, or unrelated project artifacts. A new skill requires an explicit repository-owner decision and must have a distinct repeated role rather than duplicating an existing skill.
 
 ## Build, Test, and Run
 
-There is no build step and no runtime service in this repository. Validate the skill from the repository root with the bundled skill validator when it is available:
+There is no build step or runtime service. Validate both skills from the repository root:
 
 ```sh
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" anton-ex-machina
+for skill in anton-ex-machina evgeny-ex-machina; do
+  python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" "$skill"
+done
 ```
 
-Always run these repository checks before committing:
+Always run before committing:
 
 ```sh
 git diff --check
@@ -53,107 +59,110 @@ git diff --cached --name-only
 git diff --cached
 ```
 
-Also verify that every relative Markdown link resolves and review every staged file for private material. The validator checks structure and frontmatter; it does not prove policy quality, privacy, correct Arkestr behavior, or safe authorization boundaries.
+Also verify that every relative Markdown link resolves, `agents/openai.yaml` matches its skill, and every staged file passes the privacy review below. The validator checks structure and frontmatter; it does not prove policy quality, correct Arkestr behavior, behavioral selection, privacy, or authorization boundaries.
 
-For behavioral review, use hypothetical or disposable inputs. Do not connect a test to a live Arkestr workspace, dispatch work, answer requests, grant permissions, or mutate external state merely to exercise the skill.
+For behavioral review, use synthetic requests and disposable local artifacts. Do not connect tests to a live Arkestr workspace, dispatch work, grant permissions, publish externally, or mutate production merely to exercise a skill.
 
 ## Architecture and Workflows
 
-### Skill loading
+### Progressive disclosure
 
-The skill uses progressive disclosure:
+Both skills use this loading path:
 
 ```text
 frontmatter name + description
   -> SKILL.md entrypoint
   -> one relevant reference
-  -> host shell or command-execution tool
-  -> installed arkestr CLI with an explicit --dir
+  -> host tools, only when the task requires them
 ```
 
-Keep selection criteria concise in the frontmatter. Keep shared operating rules and reference routing in `SKILL.md`. Put conditional detail in the relevant reference instead of duplicating it across files.
+Keep selection criteria concise and discriminating in frontmatter. Keep shared operating invariants in `SKILL.md`. Put substantial conditional procedures and examples in references, link them from the entrypoint, and state when to read them.
+
+### Role boundary
+
+The two skills are complementary but not interchangeable:
+
+- **Evgeny Ex Machina** governs the product outcome, source of truth, scope, acceptance oracle, review severity, verification economics, and stop decision. It has no required external tool.
+- **Anton Ex Machina** translates a product contract into an Arkestr objective and safely observes or operates a live Arkestr workspace. It uses the installed `arkestr` executable through the host shell or command-execution tool.
+
+Do not move Arkestr command syntax or state-mutation policy into Evgeny. Do not duplicate Evgeny's full governance policy inside Anton. When both skills apply, Evgeny decides what must be true and Anton handles the orchestration boundary.
 
 ### Arkestr integration
 
-The concrete integration is the `arkestr` executable invoked through the host's shell or command-execution tool. There is currently no Arkestr MCP dependency and no embedded HTTP client.
+There is currently no Arkestr MCP dependency and no embedded HTTP client.
 
 - Discover the executable with `command -v arkestr`.
 - Inspect `arkestr --version`, `arkestr --help`, and `arkestr <command> --help` before relying on syntax.
 - Bind workspace operations to an explicit `--dir`.
-- Preserve the distinction between observation commands and state-changing commands in `references/arkestr-cli.md`.
+- Preserve the observation versus mutation map in `anton-ex-machina/references/arkestr-cli.md`.
 - Never describe `arkestr poll` as read-only; it may claim, dispatch, and reconcile work.
 - If the installed CLI differs from the reference, update the public adapter from verified behavior while preserving authorization boundaries.
 
-Do not add an MCP dependency to `agents/openai.yaml` unless a real Arkestr MCP server exists, its contract is available to intended users, and the repository owner explicitly chooses that integration. CLI prerequisites belong in the skill body and README because `openai.yaml` tool dependencies currently describe MCP tools, not arbitrary executables.
+Do not add an MCP dependency to `agents/openai.yaml` unless a real Arkestr MCP server exists, its contract is available to intended users, and the owner explicitly chooses that integration. CLI prerequisites belong in the skill and README because `openai.yaml` tool dependencies describe MCP tools, not arbitrary executables.
 
 ### Change workflow
 
-1. Read `SKILL.md` and only the references affected by the requested change.
-2. State the user-visible behavior or safety invariant being changed.
-3. Make the smallest coherent edit; keep one rule in one authoritative file and link to it elsewhere.
-4. Update `README.md` when installation, invocation, Arkestr integration, role, or public behavior changes.
-5. Keep `agents/openai.yaml` aligned with the frontmatter and entrypoint.
-6. Validate structure, links, privacy, and the full diff.
-7. Stage only the exact intended paths. Do not use broad staging for this repository.
+1. Read the target `SKILL.md` and only the affected references.
+2. State the user-visible decision or safety invariant being changed.
+3. Make the smallest coherent edit and keep each rule in one authoritative file.
+4. Update `README.md` when installation, role boundaries, invocation, integration, or public behavior changes.
+5. Keep `agents/openai.yaml` aligned with frontmatter and entrypoint.
+6. Validate structure, links, behavior, privacy, and the full diff.
+7. Stage only exact intended paths; never use broad staging commands.
 
 ## Conventions and Pitfalls
 
-### What may be added or changed
-
-- Concise skill-selection language that improves correct activation.
-- Product-level operating rules supported by repeatable behavior or an explicit product decision.
-- Arkestr CLI details verified against the installed command surface.
-- Playbooks that represent recurring, materially different workflows.
-- Generic examples that clarify a non-obvious decision or safety boundary.
-- Deterministic helper scripts only when repeated automation clearly justifies them; new scripts must be executed and tested.
-- Public installation and usage documentation.
-
-### What must not be published
-
-- Raw or transformed chat sessions, run transcripts, prompts, recordings, or logs.
-- Session, conversation, message, run, issue, merge-request, or customer identifiers copied from private material.
-- Local absolute paths, private repository names or URLs, access tokens, credentials, environment values, or hashes used to identify private artifacts.
-- Quotes, examples, timestamps, filenames, or event sequences that allow a private source session to be reconstructed.
-- Corpus reports, evidence-basis documents, provenance maps, extraction notes, or analysis archives.
-- Real customer or project code, requirements, tests, failures, or acceptance data.
-
-Private material may inform a general rule, but only the generalized rule may enter this repository. Rewrite examples from scratch as generic scenarios. Do not claim a public example is evidence and do not describe how many private sessions supported a rule.
-
 ### Skill-writing rules
 
-- Preserve the frontmatter name `anton-ex-machina` and keep the folder name identical.
-- Keep the frontmatter description discriminating: state what the skill does, when to use it, and the key non-implementation boundary.
-- Assume the agent is already capable. Add only non-obvious Arkestr, product-control, evidence, or authorization guidance.
-- Do not turn one failure or preference into a universal rule. Require a repeated pattern, a verified tool invariant, or an explicit owner decision.
-- Keep `SKILL.md` compact enough to serve as an entrypoint. Move substantial conditional procedures to `references/`.
-- Link every reference from `SKILL.md` or another routed reference and state when it should be read.
-- Do not add placeholder directories or documentation without a concrete role in the skill.
-- Keep `agents/openai.yaml` strings quoted. Its `default_prompt` must mention `$anton-ex-machina` explicitly.
-- Keep implicit skill discovery enabled unless the repository owner explicitly requests explicit-only invocation.
+- Preserve frontmatter names and keep each folder name identical to its `name`.
+- Make descriptions say what the skill does, when it applies, and a meaningful exclusion that prevents likely misrouting.
+- Assume the base agent is capable. Include only non-obvious product-control, evidence, review, Arkestr, or authorization guidance.
+- Do not turn one failure or personal preference into a universal rule. Require a repeated pattern, verified tool invariant, explicit owner decision, or clear safety boundary.
+- Keep entrypoints compact. Route substantial modes, examples, schemas, or procedures to references.
+- Avoid duplicate rules across README, entrypoints, and references; user documentation may summarize but must not become a second policy authority.
+- Do not add placeholder directories, generic tutorials, or scripts without a repeated deterministic need.
+- Keep all `agents/openai.yaml` strings quoted. Each `default_prompt` must explicitly mention its `$skill-name`.
+- Keep implicit invocation enabled unless the owner explicitly requests explicit-only invocation.
+
+### Public privacy boundary
+
+Never publish:
+
+- raw or transformed chats, task histories, prompts, recordings, screenshots, command outputs, or logs;
+- conversation, task, message, run, issue, merge-request, customer, or account identifiers copied from private material;
+- local absolute paths, private repository names or URLs, credentials, tokens, environment values, or identifying hashes;
+- quotes, timestamps, filenames, metrics, or event sequences that allow a private source session to be reconstructed;
+- corpus reports, evidence matrices, provenance maps, extraction notes, or analysis archives;
+- real customer or private project code, requirements, tests, failures, usage data, or acceptance results.
+
+Private material may inform a candidate rule, but only a generalized rule may enter this repository. Rewrite examples from scratch. Do not claim a public example is evidence and do not disclose how many private sessions supported a rule.
+
+Before staging, search the changed files for secrets, absolute paths, thread/run identifiers, private names, and copied phrasing. Review the entire staged diff manually even when automated scanning is clean.
 
 ### Authorization and safety invariants
 
 Do not weaken these without an explicit owner decision:
 
-- Research-only work does not mutate project, forge, workspace, or Arkestr state.
-- Draft-only work produces text or a proposed command but does not apply or send it.
-- Execute mode authorizes only the exact mutation and target the user approved.
-- Generic continuation language is not mutation authorization.
-- `poll`, `run`, `watch`, `submit`, `issue`, `answer`, `grant`, `deny`, `cmd`, and simulation commands are never monitoring shortcuts.
-- Product semantics, specifications, acceptance tests, live overlapping work, forge surgery, force operations, and Arkestr source changes require escalation.
-- A closed issue, green headline, or reviewer verdict is not sufficient completion evidence by itself.
-- A missing CLI or failed inspection must be reported honestly; never invent live state.
+- Research-only work does not mutate project, forge, workspace, Arkestr, or external state.
+- Draft-only work produces text or a proposed action but does not apply or send it.
+- Execute mode authorizes only the exact mutation and target approved by the user.
+- Generic continuation language is not mutation authorization inside Anton's authority model.
+- Arkestr `poll`, `run`, `watch`, `submit`, `issue`, `answer`, `grant`, `deny`, `cmd`, and simulation commands are never monitoring shortcuts.
+- A closed issue, green headline, reviewer verdict, generated test, or screenshot is not sufficient completion evidence by itself.
+- Product semantics, acceptance changes, live overlapping work, forge surgery, force operations, and Arkestr source changes require explicit handling at the correct authority boundary.
+- A missing tool or failed inspection must be reported honestly; never invent live state or orchestration provenance.
 
-### Documentation boundaries
+### Documentation and compatibility
 
 - Keep `README.md` user-facing and `AGENTS.md` contributor/agent-facing.
-- Do not copy the complete policy into the README.
-- Do not add a license or change licensing terms without an explicit repository-owner choice.
-- Do not advertise Arkestr installation instructions that have not been made publicly available by Arkestr's owner.
-- Use `Arkestr` for the product name and `arkestr` for the executable and command examples.
+- Do not add or change license terms without an explicit owner choice.
+- Do not advertise Arkestr installation instructions that its owner has not published.
+- Use `Arkestr` for the product name and `arkestr` for the executable and commands.
+- Preserve documented installation paths or clearly document compatibility when changing repository layout.
 
 ## Local Skills
 
-- `anton-ex-machina/` is the only repository skill. Use it to operate Arkestr; do not treat it as authority to modify its own policy or to operate a live workspace during development.
-- When available, use the system `skill-creator` skill for structural changes, frontmatter, references, and `agents/openai.yaml` validation.
-- When changing this file or repository guidance, use a repository-guidance workflow such as `repo-modernizer` if available, while preserving the tighter privacy and scope rules above.
+- `anton-ex-machina/`: use for live or drafted Arkestr orchestration; it is not authority to modify its own policy or to operate a live workspace during skill development.
+- `evgeny-ex-machina/`: use for consequential product framing, acceptance design, evidence audit, review convergence, and stop/escalation decisions; do not activate it for routine low-risk edits that need no governance layer.
+- Use the system `skill-creator` skill for structural changes, frontmatter, references, and `agents/openai.yaml` validation.
+- Use a repository-guidance workflow such as `repo-modernizer` when substantially changing this file or the repository's skill architecture, while preserving the tighter privacy and compatibility rules above.

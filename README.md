@@ -1,59 +1,75 @@
-# Anton Ex Machina
+# Ex Machina Skills
 
-Anton Ex Machina is a Codex skill for operating Arkestr as an evidence-driven product owner. It turns product intent into bounded objectives, observes execution without accidentally changing it, challenges false completion signals, diagnoses orchestration failures, and proposes the smallest authorized recovery.
+This repository contains two complementary Codex skills for governing agentic engineering work:
 
-It is a control and governance layer around Arkestr. It is not another implementation agent, not an alternate scheduler, and not blanket permission to edit the project, forge, or orchestrator.
+| Skill | Role | Use it when |
+|---|---|---|
+| **Anton Ex Machina** | Operates an installed Arkestr CLI as an evidence-driven product owner. | Work must be shaped, observed, audited, or recovered through Arkestr. |
+| **Evgeny Ex Machina** | Applies spec-first, adversarial, acceptance-driven product and engineering governance. | Scope, evidence, review severity, verification cost, or the stop decision is consequential. |
 
-## What the skill does
+Neither skill is an implementation agent, scheduler, or blanket permission to mutate repositories, orchestrators, production systems, or external services.
 
-Anton Ex Machina helps an agent:
+## How the roles fit together
+
+```text
+product decision
+      ↓
+Evgeny Ex Machina
+outcome · source of truth · scope · acceptance · stop policy
+      ↓
+Anton Ex Machina
+Arkestr objective · observation · audit · authorized recovery
+      ↓
+arkestr CLI --dir WORKSPACE
+      ↓
+Arkestr roles, workers, forge, code, tests, and artifacts
+```
+
+Evgeny can be used without Arkestr. Anton is the concrete Arkestr adapter. When both are used, Evgeny decides what must be true for the product; Anton preserves that contract while operating Arkestr.
+
+## What Anton Ex Machina does
+
+Anton helps an agent:
 
 - turn a product decision into a compact Arkestr objective;
 - keep product authority separate from implementation decomposition;
 - inspect live issues, runs, bots, events, requests, and role contracts;
 - distinguish observations, inferences, and proposed actions;
-- audit completion against real code, tests, artifacts, and end-to-end acceptance;
-- detect stale review input, fake progress, dispatch gaps, and non-convergent loops;
-- stop before product semantics or acceptance are weakened for a green result;
-- escalate with an exact target, effect, verification, rollback, and authorization request.
+- audit completion against code, tests, artifacts, and end-to-end acceptance;
+- diagnose dispatch gaps, stale review inputs, false completion, and non-convergent loops;
+- propose the smallest authorized recovery without silently changing product semantics.
 
-## How it connects to Arkestr
+Anton invokes the installed `arkestr` executable through the host's shell or command-execution tool. There is no hidden MCP server or remote API embedded in this repository.
 
-The skill calls the installed `arkestr` CLI through the host agent's shell or command-execution tool:
+Read [Anton Ex Machina](anton-ex-machina/SKILL.md) and its [Arkestr CLI contract](anton-ex-machina/references/arkestr-cli.md).
 
-```text
-user product intent
-        ↓
-Anton Ex Machina skill
-        ↓
-host shell / command tool
-        ↓
-arkestr CLI --dir WORKSPACE
-        ↓
-Arkestr workspace, forge, roles, and workers
-```
+## What Evgeny Ex Machina does
 
-There is no hidden MCP dependency and no remote API embedded in this repository. Arkestr is a separate prerequisite and is not bundled here.
+Evgeny helps an agent:
 
-The skill treats these as read-only observation commands:
+- turn vague work and refactors into observable product outcomes;
+- identify the authoritative specification and explicit exclusions;
+- audit generated tests, benchmarks, and evaluation harnesses before trusting them;
+- demand real, reproducible artifacts instead of plausible completion claims;
+- classify findings by product impact and prevent minor issues from blocking forever;
+- make repeat reviews converge on blockers, deltas, and regressions;
+- calibrate expensive verification to the risk surface;
+- stop when the agreed outcome is proven and escalate exact unresolved decisions.
 
-- `arkestr status`
-- `arkestr bots`
-- `arkestr log`
-- `arkestr show`
-- `arkestr roles`
-- `arkestr requests`
-- `arkestr wiki`
-
-It treats `submit`, `issue`, `poll`, `run`, `watch`, `simulate`, `answer`, `grant`, `deny`, and `cmd` as state-changing. In particular, `arkestr poll` is not a harmless refresh: it may claim, dispatch, and reconcile work. See [the CLI contract](anton-ex-machina/references/arkestr-cli.md) for the full safety map.
+Read [Evgeny Ex Machina](evgeny-ex-machina/SKILL.md) and its detailed [governance policy](evgeny-ex-machina/references/governance.md).
 
 ## Prerequisites
 
-- Codex or another skill-compatible agent that discovers skills from `.agents/skills`.
-- An installed Arkestr CLI available as `arkestr` on `PATH` for live orchestration work.
-- An explicit path to the Arkestr workspace you intend to inspect or operate.
+For both skills:
 
-Verify the Arkestr prerequisite independently:
+- Codex or another skill-compatible agent that discovers skills from `.agents/skills`.
+
+For live Anton workflows:
+
+- an installed Arkestr CLI available as `arkestr` on `PATH`;
+- an explicit Arkestr workspace path.
+
+Verify Arkestr independently:
 
 ```sh
 command -v arkestr
@@ -61,83 +77,105 @@ arkestr --version
 arkestr --help
 ```
 
-If Arkestr is unavailable, the skill can still review requirements and draft an objective, but it must not claim to know live orchestration state.
+If Arkestr is unavailable, Anton can still review requirements or draft an objective, but it must not claim to know live orchestration state. Evgeny has no Arkestr dependency.
 
 ## Install for your user account
 
-Clone this repository to a stable location and link the skill into your personal skill directory:
+Clone the repository once:
 
 ```sh
-git clone https://github.com/egavrin/anton-ex-machina.git "$HOME/.local/share/anton-ex-machina"
+git clone https://github.com/egavrin/anton-ex-machina.git \
+  "$HOME/.local/share/ex-machina-skills"
 mkdir -p "$HOME/.agents/skills"
-ln -s "$HOME/.local/share/anton-ex-machina/anton-ex-machina" \
-  "$HOME/.agents/skills/anton-ex-machina"
 ```
 
-Restart Codex if the skill is not discovered in the current session.
-
-To update later:
+Install both skills:
 
 ```sh
-git -C "$HOME/.local/share/anton-ex-machina" pull --ff-only
+ln -s "$HOME/.local/share/ex-machina-skills/anton-ex-machina" \
+  "$HOME/.agents/skills/anton-ex-machina"
+ln -s "$HOME/.local/share/ex-machina-skills/evgeny-ex-machina" \
+  "$HOME/.agents/skills/evgeny-ex-machina"
 ```
+
+You may link only the skill you need. Restart Codex if it is not discovered in the current session.
+
+Update later with:
+
+```sh
+git -C "$HOME/.local/share/ex-machina-skills" pull --ff-only
+```
+
+If you already installed Anton from the earlier documented path, that installation remains valid; only the clone directory name in these examples changed.
 
 ## Install for one project
 
-From the project root, clone the repository and link only the skill into the project's `.agents/skills` directory:
+From the project root:
 
 ```sh
-git clone https://github.com/egavrin/anton-ex-machina.git .anton-ex-machina
+git clone https://github.com/egavrin/anton-ex-machina.git .ex-machina-skills
 mkdir -p .agents/skills
-ln -s ../../.anton-ex-machina/anton-ex-machina \
+ln -s ../../.ex-machina-skills/anton-ex-machina \
   .agents/skills/anton-ex-machina
+ln -s ../../.ex-machina-skills/evgeny-ex-machina \
+  .agents/skills/evgeny-ex-machina
 ```
 
-Commit the link only if your team intentionally wants the repository-level skill setup to be shared. Otherwise add `.anton-ex-machina/` and the link to the project's local ignore rules.
+Commit these links only if the team intentionally wants the setup shared. Otherwise keep the clone and links local. If symbolic links are unavailable, copy the chosen skill directory into `$HOME/.agents/skills/` or the project's `.agents/skills/`; copied installations must be recopied to receive updates.
 
-If your environment does not support symbolic links, copy the `anton-ex-machina` directory into either `$HOME/.agents/skills/` or the project's `.agents/skills/` directory. A copied installation must be recopied to receive updates.
+## Verify installation
 
-## Verify the installation
+Test Evgeny without mutating anything:
 
-Start a new Codex task and invoke the skill explicitly:
+```text
+Use $evgeny-ex-machina to review this proposed task. Identify the product outcome, source of truth, scope, exclusions, valid acceptance evidence, blockers, and stop condition. Do not implement it.
+```
+
+Test Anton in research-only mode:
 
 ```text
 Use $anton-ex-machina to inspect this Arkestr workspace in research-only mode.
 Workspace: /absolute/path/to/workspace
-Report observations, inferences, blockers, and whether any authorization is needed.
+Report observations, inferences, blockers, and whether authorization is needed.
 ```
 
-The agent should identify the skill, verify the CLI, bind commands to the explicit workspace, and use only read-only commands unless you authorize a mutation.
+The Anton test should discover the CLI, bind commands to the explicit workspace, and avoid state-changing commands. The Evgeny test should challenge unsupported acceptance without inflating the task.
 
 ## Typical prompts
 
-Prepare an objective without submitting it:
+Frame a product-valued task:
 
 ```text
-Use $anton-ex-machina in draft-only mode. Turn this product intent into a bounded Arkestr objective. Keep decomposition with Arkestr and show me unresolved product decisions.
+Use $evgeny-ex-machina to turn this refactor proposal into a bounded product contract. If it has no observable value, say so. Define a trustworthy acceptance oracle and the point where work should stop.
 ```
 
-Observe a run safely:
+Audit generated tests or a benchmark:
 
 ```text
-Use $anton-ex-machina in research-only mode. Inspect the Arkestr workspace at /path/to/workspace. Do not poll, dispatch, answer requests, or edit state.
+Use $evgeny-ex-machina to audit this suite before implementation. Map each expected result to the specification, identify circular or permissive checks, and separate harness failures from candidate failures.
 ```
 
-Audit a completion claim:
+Drive a review to convergence:
 
 ```text
-Use $anton-ex-machina to audit whether EPIC-0123 is genuinely complete. Reconcile the objective, project state, configured verification, skipped tests, forge state, and actual run evidence.
+Use $evgeny-ex-machina to review this change. Separate blocking product defects, non-blocking debt, and decisions that require me. On later passes, focus on prior blockers and changed surfaces.
 ```
 
-Propose a recovery without applying it:
+Prepare an Arkestr objective without submitting it:
 
 ```text
-Use $anton-ex-machina to diagnose this review loop. Give me the smallest recovery, exact target, expected effect, verification, and rollback. Do not change anything yet.
+Use $evgeny-ex-machina to define the product contract, then use $anton-ex-machina in draft-only mode to turn it into a compact Arkestr objective. Keep decomposition with Arkestr and do not submit anything.
 ```
 
-## Authority modes
+Audit an Arkestr completion claim:
 
-The skill fixes one mode from the user's latest explicit instruction:
+```text
+Use $anton-ex-machina to inspect the live workspace and $evgeny-ex-machina to decide whether the product outcome is genuinely proven. Reconcile the objective, code, tests, skips, artifacts, and run provenance.
+```
+
+## Anton authority modes
+
+Anton fixes one authority mode from the user's latest explicit instruction:
 
 | Mode | Allowed behavior |
 |---|---|
@@ -145,54 +183,33 @@ The skill fixes one mode from the user's latest explicit instruction:
 | Draft only | Prepare an objective, review, recovery note, command, or diff. Do not apply or send it. |
 | Execute | Perform only the explicitly authorized mutation and its natural verification. |
 
-Authorization is local, not contagious. Permission to submit an objective does not authorize running workers. Permission to repair one issue does not authorize editing Arkestr. Generic requests to continue mean continue the analysis, not mutate state.
+Authorization is local, not contagious. Permission to submit an objective does not authorize running workers; permission to repair one issue does not authorize editing Arkestr.
 
-## Operating model
-
-The skill follows this loop:
-
-```text
-product decision
-  → bounded Arkestr objective
-  → Arkestr decomposition and execution
-  → evidence-based supervision
-  → minimal authorized intervention when necessary
-  → independently verified product outcome
-```
-
-For a diagnosis or recovery proposal, it reports:
-
-1. current observed state;
-2. inferred root cause and alternatives ruled out;
-3. product impact;
-4. smallest next action;
-5. authorization required;
-6. observable verification;
-7. adjacent layers that must not be touched.
+The commands `arkestr status`, `bots`, `log`, `show`, `roles`, `requests`, and `wiki` are the documented observation surface. Commands including `submit`, `issue`, `poll`, `run`, `watch`, `simulate`, `answer`, `grant`, `deny`, and `cmd` are state-changing. In particular, `arkestr poll` is not a harmless refresh.
 
 ## Repository layout
 
 ```text
-anton-ex-machina/
+.
 ├── AGENTS.md
 ├── README.md
-└── anton-ex-machina/
+├── anton-ex-machina/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   └── references/
+└── evgeny-ex-machina/
     ├── SKILL.md
-    ├── agents/
-    │   └── openai.yaml
+    ├── agents/openai.yaml
     └── references/
-        ├── arkestr-cli.md
         ├── examples.md
-        ├── playbooks.md
-        └── policy.md
+        ├── governance.md
+        └── playbooks.md
 ```
 
-Start with [SKILL.md](anton-ex-machina/SKILL.md). It routes to the CLI adapter, detailed policy, task-specific playbooks, and generic public examples only when needed.
+Each `SKILL.md` is the entrypoint and routes to detailed references only when needed.
 
 ## Privacy
 
-This public repository contains only the skill and its public documentation. It does not contain source sessions, raw logs, message identifiers, private repository paths, or extracted customer/project data.
+This public repository contains only generalized skills, synthetic examples, public installation documentation, and contributor guidance. It does not contain source conversations, task or run identifiers, raw logs, private repository paths, customer data, credentials, or an evidence corpus.
 
-## Current status
-
-This is the initial public operating-policy version. The installed Arkestr CLI remains the authority for command syntax, while the skill's authorization boundaries remain in force across versions. If the CLI surface differs, inspect `arkestr <command> --help`, preserve the safety model, and report the mismatch.
+Private sessions may suggest candidate rules, but a rule enters the repository only after it is generalized and reviewed. Public examples are written from scratch and cannot be used to reconstruct a source session.
