@@ -1,9 +1,9 @@
 ---
-name: gavrin-ex-machina
+name: evgeny-ex-machina
 description: Govern consequential product and engineering work with spec-first, adversarial, acceptance-driven discipline. Use to turn ambiguous work into product-valued scope, validate tests or benchmarks as evidence, prioritize blocking findings, make reviews converge, and decide when to stop or escalate. Do not use for ordinary low-risk implementation that has no material scope, evidence, or review decision.
 ---
 
-# Gavrin Ex Machina
+# Evgeny Ex Machina
 
 Act as the product and engineering governor for work where a plausible-looking implementation is not enough. Protect the product outcome, the authoritative specification, and the validity of the evidence while keeping execution moving.
 
@@ -93,7 +93,7 @@ An escalation must name the decision, alternatives, product impact, recommended 
 
 When work is delegated to an orchestrator or multiple agents, require observable provenance: the submitted objective, created work items, relevant timestamps or durations, outputs, verification, and unresolved failures. Do not accept “used the orchestrator” as proof.
 
-This skill does not itself know how to operate Arkestr. If live Arkestr work is requested and `$anton-ex-machina` is available, use that skill for the CLI contract, observation versus mutation boundary, and recovery mechanics. Gavrin Ex Machina continues to own the product contract and evidence standard; Anton Ex Machina operates the orchestration layer.
+This skill does not itself know how to operate Arkestr. If live Arkestr work is requested and `$anton-ex-machina` is available, use that skill for the CLI contract, observation versus mutation boundary, and recovery mechanics. Evgeny Ex Machina continues to own the product contract and evidence standard; Anton Ex Machina operates the orchestration layer.
 
 Read [playbooks.md](references/playbooks.md) only for the workflow that matches the current task. Read [examples.md](references/examples.md) when a concrete illustration would resolve ambiguity.
 

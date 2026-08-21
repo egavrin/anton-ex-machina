@@ -5,7 +5,7 @@ This repository contains two complementary Codex skills for governing agentic en
 | Skill | Role | Use it when |
 |---|---|---|
 | **Anton Ex Machina** | Operates an installed Arkestr CLI as an evidence-driven product owner. | Work must be shaped, observed, audited, or recovered through Arkestr. |
-| **Gavrin Ex Machina** | Applies spec-first, adversarial, acceptance-driven product and engineering governance. | Scope, evidence, review severity, verification cost, or the stop decision is consequential. |
+| **Evgeny Ex Machina** | Applies spec-first, adversarial, acceptance-driven product and engineering governance. | Scope, evidence, review severity, verification cost, or the stop decision is consequential. |
 
 Neither skill is an implementation agent, scheduler, or blanket permission to mutate repositories, orchestrators, production systems, or external services.
 
@@ -14,7 +14,7 @@ Neither skill is an implementation agent, scheduler, or blanket permission to mu
 ```text
 product decision
       ↓
-Gavrin Ex Machina
+Evgeny Ex Machina
 outcome · source of truth · scope · acceptance · stop policy
       ↓
 Anton Ex Machina
@@ -25,7 +25,7 @@ arkestr CLI --dir WORKSPACE
 Arkestr roles, workers, forge, code, tests, and artifacts
 ```
 
-Gavrin can be used without Arkestr. Anton is the concrete Arkestr adapter. When both are used, Gavrin decides what must be true for the product; Anton preserves that contract while operating Arkestr.
+Evgeny can be used without Arkestr. Anton is the concrete Arkestr adapter. When both are used, Evgeny decides what must be true for the product; Anton preserves that contract while operating Arkestr.
 
 ## What Anton Ex Machina does
 
@@ -43,9 +43,9 @@ Anton invokes the installed `arkestr` executable through the host's shell or com
 
 Read [Anton Ex Machina](anton-ex-machina/SKILL.md) and its [Arkestr CLI contract](anton-ex-machina/references/arkestr-cli.md).
 
-## What Gavrin Ex Machina does
+## What Evgeny Ex Machina does
 
-Gavrin helps an agent:
+Evgeny helps an agent:
 
 - turn vague work and refactors into observable product outcomes;
 - identify the authoritative specification and explicit exclusions;
@@ -56,7 +56,7 @@ Gavrin helps an agent:
 - calibrate expensive verification to the risk surface;
 - stop when the agreed outcome is proven and escalate exact unresolved decisions.
 
-Read [Gavrin Ex Machina](gavrin-ex-machina/SKILL.md) and its detailed [governance policy](gavrin-ex-machina/references/governance.md).
+Read [Evgeny Ex Machina](evgeny-ex-machina/SKILL.md) and its detailed [governance policy](evgeny-ex-machina/references/governance.md).
 
 ## Prerequisites
 
@@ -77,7 +77,7 @@ arkestr --version
 arkestr --help
 ```
 
-If Arkestr is unavailable, Anton can still review requirements or draft an objective, but it must not claim to know live orchestration state. Gavrin has no Arkestr dependency.
+If Arkestr is unavailable, Anton can still review requirements or draft an objective, but it must not claim to know live orchestration state. Evgeny has no Arkestr dependency.
 
 ## Install for your user account
 
@@ -94,8 +94,8 @@ Install both skills:
 ```sh
 ln -s "$HOME/.local/share/ex-machina-skills/anton-ex-machina" \
   "$HOME/.agents/skills/anton-ex-machina"
-ln -s "$HOME/.local/share/ex-machina-skills/gavrin-ex-machina" \
-  "$HOME/.agents/skills/gavrin-ex-machina"
+ln -s "$HOME/.local/share/ex-machina-skills/evgeny-ex-machina" \
+  "$HOME/.agents/skills/evgeny-ex-machina"
 ```
 
 You may link only the skill you need. Restart Codex if it is not discovered in the current session.
@@ -117,18 +117,18 @@ git clone https://github.com/egavrin/anton-ex-machina.git .ex-machina-skills
 mkdir -p .agents/skills
 ln -s ../../.ex-machina-skills/anton-ex-machina \
   .agents/skills/anton-ex-machina
-ln -s ../../.ex-machina-skills/gavrin-ex-machina \
-  .agents/skills/gavrin-ex-machina
+ln -s ../../.ex-machina-skills/evgeny-ex-machina \
+  .agents/skills/evgeny-ex-machina
 ```
 
 Commit these links only if the team intentionally wants the setup shared. Otherwise keep the clone and links local. If symbolic links are unavailable, copy the chosen skill directory into `$HOME/.agents/skills/` or the project's `.agents/skills/`; copied installations must be recopied to receive updates.
 
 ## Verify installation
 
-Test Gavrin without mutating anything:
+Test Evgeny without mutating anything:
 
 ```text
-Use $gavrin-ex-machina to review this proposed task. Identify the product outcome, source of truth, scope, exclusions, valid acceptance evidence, blockers, and stop condition. Do not implement it.
+Use $evgeny-ex-machina to review this proposed task. Identify the product outcome, source of truth, scope, exclusions, valid acceptance evidence, blockers, and stop condition. Do not implement it.
 ```
 
 Test Anton in research-only mode:
@@ -139,38 +139,38 @@ Workspace: /absolute/path/to/workspace
 Report observations, inferences, blockers, and whether authorization is needed.
 ```
 
-The Anton test should discover the CLI, bind commands to the explicit workspace, and avoid state-changing commands. The Gavrin test should challenge unsupported acceptance without inflating the task.
+The Anton test should discover the CLI, bind commands to the explicit workspace, and avoid state-changing commands. The Evgeny test should challenge unsupported acceptance without inflating the task.
 
 ## Typical prompts
 
 Frame a product-valued task:
 
 ```text
-Use $gavrin-ex-machina to turn this refactor proposal into a bounded product contract. If it has no observable value, say so. Define a trustworthy acceptance oracle and the point where work should stop.
+Use $evgeny-ex-machina to turn this refactor proposal into a bounded product contract. If it has no observable value, say so. Define a trustworthy acceptance oracle and the point where work should stop.
 ```
 
 Audit generated tests or a benchmark:
 
 ```text
-Use $gavrin-ex-machina to audit this suite before implementation. Map each expected result to the specification, identify circular or permissive checks, and separate harness failures from candidate failures.
+Use $evgeny-ex-machina to audit this suite before implementation. Map each expected result to the specification, identify circular or permissive checks, and separate harness failures from candidate failures.
 ```
 
 Drive a review to convergence:
 
 ```text
-Use $gavrin-ex-machina to review this change. Separate blocking product defects, non-blocking debt, and decisions that require me. On later passes, focus on prior blockers and changed surfaces.
+Use $evgeny-ex-machina to review this change. Separate blocking product defects, non-blocking debt, and decisions that require me. On later passes, focus on prior blockers and changed surfaces.
 ```
 
 Prepare an Arkestr objective without submitting it:
 
 ```text
-Use $gavrin-ex-machina to define the product contract, then use $anton-ex-machina in draft-only mode to turn it into a compact Arkestr objective. Keep decomposition with Arkestr and do not submit anything.
+Use $evgeny-ex-machina to define the product contract, then use $anton-ex-machina in draft-only mode to turn it into a compact Arkestr objective. Keep decomposition with Arkestr and do not submit anything.
 ```
 
 Audit an Arkestr completion claim:
 
 ```text
-Use $anton-ex-machina to inspect the live workspace and $gavrin-ex-machina to decide whether the product outcome is genuinely proven. Reconcile the objective, code, tests, skips, artifacts, and run provenance.
+Use $anton-ex-machina to inspect the live workspace and $evgeny-ex-machina to decide whether the product outcome is genuinely proven. Reconcile the objective, code, tests, skips, artifacts, and run provenance.
 ```
 
 ## Anton authority modes
@@ -197,7 +197,7 @@ The commands `arkestr status`, `bots`, `log`, `show`, `roles`, `requests`, and `
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
 │   └── references/
-└── gavrin-ex-machina/
+└── evgeny-ex-machina/
     ├── SKILL.md
     ├── agents/openai.yaml
     └── references/

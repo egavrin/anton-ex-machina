@@ -23,7 +23,7 @@ This file provides repository-specific guidance to AI agents developing and revi
 │       ├── examples.md
 │       ├── playbooks.md
 │       └── policy.md
-└── gavrin-ex-machina/
+└── evgeny-ex-machina/
     ├── SKILL.md
     ├── agents/openai.yaml
     └── references/
@@ -36,7 +36,7 @@ This file provides repository-specific guidance to AI agents developing and revi
 - Each `SKILL.md` is a compact entrypoint containing selection language, shared invariants, and reference routing.
 - `agents/openai.yaml` contains UI metadata, not agent instructions.
 - `anton-ex-machina/references/arkestr-cli.md` is the concrete adapter to the installed `arkestr` CLI.
-- `gavrin-ex-machina/references/governance.md` owns the detailed spec, acceptance, review, cost, escalation, and stop policy.
+- `evgeny-ex-machina/references/governance.md` owns the detailed spec, acceptance, review, cost, escalation, and stop policy.
 
 Do not add application code, an Arkestr copy, session exports, analysis reports, evidence-basis files, packaged archives, or unrelated project artifacts. A new skill requires an explicit repository-owner decision and must have a distinct repeated role rather than duplicating an existing skill.
 
@@ -45,7 +45,7 @@ Do not add application code, an Arkestr copy, session exports, analysis reports,
 There is no build step or runtime service. Validate both skills from the repository root:
 
 ```sh
-for skill in anton-ex-machina gavrin-ex-machina; do
+for skill in anton-ex-machina evgeny-ex-machina; do
   python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" "$skill"
 done
 ```
@@ -82,10 +82,10 @@ Keep selection criteria concise and discriminating in frontmatter. Keep shared o
 
 The two skills are complementary but not interchangeable:
 
-- **Gavrin Ex Machina** governs the product outcome, source of truth, scope, acceptance oracle, review severity, verification economics, and stop decision. It has no required external tool.
+- **Evgeny Ex Machina** governs the product outcome, source of truth, scope, acceptance oracle, review severity, verification economics, and stop decision. It has no required external tool.
 - **Anton Ex Machina** translates a product contract into an Arkestr objective and safely observes or operates a live Arkestr workspace. It uses the installed `arkestr` executable through the host shell or command-execution tool.
 
-Do not move Arkestr command syntax or state-mutation policy into Gavrin. Do not duplicate Gavrin's full governance policy inside Anton. When both skills apply, Gavrin decides what must be true and Anton handles the orchestration boundary.
+Do not move Arkestr command syntax or state-mutation policy into Evgeny. Do not duplicate Evgeny's full governance policy inside Anton. When both skills apply, Evgeny decides what must be true and Anton handles the orchestration boundary.
 
 ### Arkestr integration
 
@@ -163,6 +163,6 @@ Do not weaken these without an explicit owner decision:
 ## Local Skills
 
 - `anton-ex-machina/`: use for live or drafted Arkestr orchestration; it is not authority to modify its own policy or to operate a live workspace during skill development.
-- `gavrin-ex-machina/`: use for consequential product framing, acceptance design, evidence audit, review convergence, and stop/escalation decisions; do not activate it for routine low-risk edits that need no governance layer.
+- `evgeny-ex-machina/`: use for consequential product framing, acceptance design, evidence audit, review convergence, and stop/escalation decisions; do not activate it for routine low-risk edits that need no governance layer.
 - Use the system `skill-creator` skill for structural changes, frontmatter, references, and `agents/openai.yaml` validation.
 - Use a repository-guidance workflow such as `repo-modernizer` when substantially changing this file or the repository's skill architecture, while preserving the tighter privacy and compatibility rules above.

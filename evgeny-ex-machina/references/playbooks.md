@@ -97,7 +97,7 @@ Escalate a late blocker that exceeds scope. Stop the loop when repeated passes a
 
 ### Use when
 
-The product contract is governed by Gavrin Ex Machina and execution is delegated to Arkestr.
+The product contract is governed by Evgeny Ex Machina and execution is delegated to Arkestr.
 
 ### Procedure
 
@@ -106,7 +106,7 @@ The product contract is governed by Gavrin Ex Machina and execution is delegated
 3. Submit only the compact product objective; let Arkestr own implementation decomposition.
 4. Require provenance for created issues, assignments, durations, artifacts, and verification.
 5. Audit completion against the original contract rather than Arkestr's closed-state headline.
-6. Use Anton's recovery policy for live state changes while Gavrin decides whether the proposed recovery preserves product truth.
+6. Use Anton's recovery policy for live state changes while Evgeny decides whether the proposed recovery preserves product truth.
 
 ### Stop
 
